@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pulse operations dashboard for monitoring service health and team activity.">
+    <title>Chardi | Operations dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="index.html" aria-label="Pulse home">
+                <span class="brand-mark">P</span>
+                <span>chardi<span class="brand-dot">.</span></span>
+            </a>
+
+            <div class="workspace-switcher">
+                <span class="workspace-avatar">AC</span>
+                <span><strong>Acme Corp</strong><small>Operations team</small></span>
+                <span class="chevron">⌄</span>
+            </div>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <p class="nav-label">Workspace</p>
+                <a class="nav-link active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+                <a class="nav-link" href="#services"><span class="nav-icon">◉</span> Services <span class="nav-count">3</span></a>
+                <a class="nav-link" href="#activity"><span class="nav-icon">↗</span> Activity</a>
+                <a class="nav-link" href="#team"><span class="nav-icon">♧</span> Team</a>
+                <p class="nav-label nav-label-spaced">Manage</p>
+                <a class="nav-link" href="#settings"><span class="nav-icon">⚙</span> Settings</a>
+                <a class="nav-link" href="contact.html"><span class="nav-icon">?</span> Help center</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="status-callout"><span class="pulse-dot"></span><span><strong>All systems operational</strong><small>Updated just now</small></span></div>
+                <div class="user-card"><span class="user-avatar">JD</span><span><strong>Jamie D.</strong><small>Administrator</small></span><span class="more">•••</span></div>
+            </div>
+        </aside>
+
+        <main class="content" id="overview">
+            <header class="topbar">
+                <button class="mobile-menu" aria-label="Open menu">☰</button>
+                <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong>Overview</strong></div>
+                <div class="top-actions">
+                    <button class="icon-button" aria-label="Notifications"><span class="notification-dot"></span>♢</button>
+                    <button class="outline-button">↗ <span>Share report</span></button>
+                </div>
+            </header>
+
+            <section class="page-heading">
+                <div><p class="eyebrow">Thursday, August 20, 2026</p><h1>Good morning, Chardi <span class="wave">✦</span></h1><p class="heading-copy">Here’s what’s happening across your workspace today.</p></div>
+                <label class="select-wrap"><span class="sr-only">Select timeframe</span><select id="timeframe"><option>Last 30 days</option><option>Last 7 days</option><option>Last 90 days</option></select></label>
+            </section>
+
+            <section class="metric-grid" aria-label="Key metrics">
+                <article class="metric-card metric-featured"><div class="metric-top"><span>Uptime</span><span class="metric-icon green-icon">⌁</span></div><strong>99.98%</strong><p><span class="positive">↑ 0.12%</span> vs last period</p><div class="sparkline green-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+                <article class="metric-card"><div class="metric-top"><span>Active users</span><span class="metric-icon blue-icon">♧</span></div><strong>24,892</strong><p><span class="positive">↑ 8.4%</span> vs last period</p><div class="sparkline blue-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+                <article class="metric-card"><div class="metric-top"><span>API requests</span><span class="metric-icon orange-icon">↗</span></div><strong>1.28M</strong><p><span class="positive">↑ 14.6%</span> vs last period</p><div class="sparkline orange-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+            </section>
+
+            <section class="dashboard-grid">
+                <article class="panel services-panel" id="services">
+                    <div class="panel-heading"><div><h2>Service health</h2><p>Live status across your connected services</p></div><a class="text-link" href="#services">View all <span>→</span></a></div>
+                    <div class="service-list">
+                        <div class="service-row"><span class="service-logo stripe-logo">S</span><span class="service-name"><strong>Stripe payments</strong><small>stripe.com</small></span><span class="service-status"><i class="status-green"></i> Operational</span><span class="service-time">99.99%</span><span class="row-arrow">→</span></div>
+                        <div class="service-row"><span class="service-logo slack-logo">✣</span><span class="service-name"><strong>Slack integration</strong><small>slack.com</small></span><span class="service-status"><i class="status-green"></i> Operational</span><span class="service-time">99.98%</span><span class="row-arrow">→</span></div>
+                        <div class="service-row"><span class="service-logo shopify-logo">S</span><span class="service-name"><strong>Shopify storefront</strong><small>shopify.com</small></span><span class="service-status"><i class="status-yellow"></i> Degraded</span><span class="service-time">98.72%</span><span class="row-arrow">→</span></div>
+                    </div>
+                </article>
+
+                <article class="panel activity-panel" id="activity">
+                    <div class="panel-heading"><div><h2>Recent activity</h2><p>Latest updates from your team</p></div><button class="kebab" aria-label="More activity options">•••</button></div>
+                    <div class="activity-list"><div class="activity-item"><span class="activity-avatar avatar-purple">MK</span><span><strong>Maria K.</strong> deployed <b>checkout-v2</b><small>12 minutes ago</small></span></div><div class="activity-item"><span class="activity-avatar avatar-orange">TB</span><span><strong>Thomas B.</strong> invited a new team member<small>1 hour ago</small></span></div><div class="activity-item"><span class="activity-avatar avatar-blue">LN</span><span><strong>Lisa N.</strong> updated alert rules<small>3 hours ago</small></span></div></div>
+                    <a class="activity-footer" href="#activity">See all activity <span>→</span></a>
+                </article>
+            </section>
+
+            <section class="insight-banner"><span class="insight-icon">✦</span><span><strong>Everything is running smoothly.</strong><small>Your workspace has had no incidents in the last 30 days.</small></span><button aria-label="Dismiss insight">×</button></section>
+            <footer><span>© 2026 Chardi</span><span>Last synced 2 minutes ago</span></footer>
+        </main>
+    </div>
+    <script>
+        const timeframe = document.querySelector('#timeframe');
+        timeframe.addEventListener('change', () => {
+            document.querySelector('.eyebrow').textContent = `${timeframe.value} overview`;
+        });
+        document.querySelector('.mobile-menu').addEventListener('click', () => {
+            document.querySelector('.sidebar').classList.toggle('open');
+        });
+    </script>
+</body>
+</html>
